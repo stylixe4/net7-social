@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Platform - Windows 7 Edition</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- ==================== 1. หน้า LOGIN & REGISTER ==================== -->
+  <div id="auth-page" class="win7-window auth-container">
+    <div class="win7-titlebar">
+      <span class="win7-title">Login/Register</span>
+      <div class="win7-controls">
+        <button class="win-btn btn-theme" title="เปลี่ยนธีม">🌙</button>
+        <button class="win-btn btn-minimize" title="หุบจอ">_</button>
+        <button class="win-btn btn-maximize" title="เต็มจอ">□</button>
+        <button class="win-btn close-btn btn-close" title="ปิด">✕</button>
+      </div>
+    </div>
+    
+    <div class="win7-body auth-body">
+      <!-- Section Login -->
+      <div class="auth-box" id="login-section">
+        <h2>Login Page</h2>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required>
+          </div>
+          <div class="auth-actions">
+            <button type="button" class="win7-btn" id="btn-show-register">Register</button>
+            <button type="submit" class="win7-btn win7-btn-blue">Login</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Section Register -->
+      <div class="auth-box" id="register-section" style="display: none;">
+        <h2>Register Page</h2>
+        <form id="register-form">
+          <div class="form-group">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" required>
+          </div>
+          <div class="auth-actions">
+            <button type="button" class="win7-btn" id="btn-show-login">Back to Login</button>
+            <button type="submit" class="win7-btn win7-btn-green">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. หน้า MAIN FEED ==================== -->
+  <div id="main-feed-page" class="win7-window feed-container" style="display: none;">
+    <div class="win7-titlebar">
+      <span class="win7-title">Welcome to Net7 (ver 1.0.3)</span>
+      <div class="win7-controls">
+        <button class="win-btn btn-theme" title="เปลี่ยนธีม">🌙</button>
+        <button class="win-btn btn-minimize" title="หุบจอ">_</button>
+        <button class="win-btn btn-maximize" title="เต็มจอ">□</button>
+        <button class="win-btn close-btn btn-close" title="ปิด">✕</button>
+      </div>
+    </div>
+
+    <div class="win7-body feed-grid">
+      <!-- Left Sidebar -->
+      <aside class="sidebar-left win7-panel">
+        <div class="profile-card">
+          <div class="avatar-wrapper">
+            <img id="sidebar-avatar" src="https://picsum.photos/id/1025/150/150" alt="Avatar">
+          </div>
+          <h3 id="sidebar-username">Loading...</h3>
+          <button id="btn-go-profile" class="win7-btn win7-btn-small">Edit Profile</button>
+          <button id="btn-logout" class="win7-btn win7-btn-small win7-btn-red">Logout</button>
+        </div>
+        
+        <div class="post-creator-box">
+          <h4>Post to feed</h4>
+          <textarea id="post-input" maxlength="200" placeholder="พิมพ์ข้อความเพื่อโพสต์ขึ้น Feed..."></textarea>
+          <div class="post-creator-footer">
+            <span id="char-count">0/200</span>
+            <button id="btn-submit-post" class="win7-btn win7-btn-blue">Post</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Feed -->
+      <main class="feed-content win7-panel">
+        <div class="feed-header">
+          <h3>Feed</h3>
+          <button id="btn-refresh-feed" class="win7-btn win7-btn-small" title="โหลดโพสต์ล่าสุด">🔄 Refresh</button>
+        </div>
+        <div id="posts-container" class="posts-list">
+          <!-- โพสต์จริงจะถูกโหลดมาแสดงตรงนี้ -->
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Real Time Chat -->
+      <aside class="sidebar-right win7-panel">
+        <div class="chat-header">
+          <h3>Real Time Chat</h3>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <!-- ข้อความแชทจริงจะถูกโหลดมาแสดงตรงนี้ -->
+        </div>
+        <div class="chat-footer">
+          <input type="text" id="chat-input" placeholder="Message...">
+          <button id="btn-send-chat" class="win7-btn">Send</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== 3. หน้า EDIT PROFILE ==================== -->
+  <div id="profile-page" class="win7-window profile-container" style="display: none;">
+    <div class="win7-titlebar">
+      <span class="win7-title">Edit Profile</span>
+      <div class="win7-controls">
+        <button class="win-btn btn-theme" title="เปลี่ยนธีม">🌙</button>
+        <button class="win-btn btn-minimize" title="หุบจอ">_</button>
+        <button class="win-btn btn-maximize" title="เต็มจอ">□</button>
+        <button class="win-btn close-btn btn-close" title="ปิด">✕</button>
+      </div>
+    </div>
+    
+    <div class="win7-body profile-body">
+      <h2 id="profile-display-name">Loading...</h2>
+      
+      <!-- Profile Preview (Auto-cropped) -->
+      <div class="interactive-crop-area">
+        <div class="profile-preview-box">
+          <img id="profile-preview-img" src="https://picsum.photos/id/1025/150/150" alt="Profile Picture">
+        </div>
+      </div>
+
+      <div class="profile-form">
+        <div class="form-group">
+          <label for="input-avatar">Change Profile Picture</label>
+          <input type="file" id="input-avatar" accept="image/*">
+        </div>
+        
+        <div class="form-group">
+          <label for="input-nickname">Change your name</label>
+          <input type="text" id="input-nickname" value="">
+        </div>
+
+        <div class="profile-actions">
+          <button id="btn-discard-profile" class="win7-btn">Discard</button>
+          <button id="btn-save-profile" class="win7-btn win7-btn-blue">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. ตั้งค่าการเชื่อมต่อ Supabase
+    const SUPABASE_URL = 'https://lbstoyvrjcegqqnzbsxu.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_8PXo1ltx3yBF3FAL8gLOWg_bvuswHHw';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let currentUser = null;
+    let currentProfile = null;
+    let chatSubscription = null;
+
+    // Navigation Control
+    const authPage = document.getElementById('auth-page');
+    const mainFeedPage = document.getElementById('main-feed-page');
+    const profilePage = document.getElementById('profile-page');
+
+    function showPage(page) {
+      authPage.style.display = 'none';
+      mainFeedPage.style.display = 'none';
+      profilePage.style.display = 'none';
+      page.style.display = 'block';
+    }
+
+    // Dark Theme Toggle System
+    document.querySelectorAll('.btn-theme').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-theme');
+        const isDark = document.body.classList.contains('dark-theme');
+        document.querySelectorAll('.btn-theme').forEach(b => b.innerText = isDark ? '☀️' : '🌙');
+      });
+    });
+
+    // Window Controls
+    document.querySelectorAll('.btn-minimize').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.target.closest('.win7-window').classList.toggle('minimized');
+      });
+    });
+
+    document.querySelectorAll('.btn-maximize').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.target.closest('.win7-window').classList.toggle('maximized');
+        document.body.classList.toggle('fullscreen-mode');
+      });
+    });
+
+    document.querySelectorAll('.btn-close').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (confirm('คุณต้องการปิดหน้าต่างนี้ใช่หรือไม่?')) {
+          e.target.closest('.win7-window').style.display = 'none';
+        }
+      });
+    });
+
+    // Auth Navigation
+    document.getElementById('btn-show-register').addEventListener('click', () => {
+      document.getElementById('login-section').style.display = 'none';
+      document.getElementById('register-section').style.display = 'block';
+    });
+
+    document.getElementById('btn-show-login').addEventListener('click', () => {
+      document.getElementById('register-section').style.display = 'none';
+      document.getElementById('login-section').style.display = 'block';
+    });
+
+    // 2. ระบบเข้าสู่ระบบ (Login)
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const fakeEmail = `${username.toLowerCase()}@net7.local`;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email: fakeEmail, password });
+      if (error) return alert('เข้าสู่ระบบไม่สำเร็จ: ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+
+      currentUser = data.user;
+      await loadUserProfile();
+      await loadPosts();
+      await loadChatHistory();
+      subscribeRealtime();
+      showPage(mainFeedPage);
+    });
+
+    // 3. ระบบสมัครสมาชิก (Register)
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const fakeEmail = `${username.toLowerCase()}@net7.local`;
+
+      const { data, error } = await supabaseClient.auth.signUp({ email: fakeEmail, password });
+      if (error) return alert('สมัครไม่สำเร็จ: ' + error.message);
+
+      const { error: profileError } = await supabaseClient.from('profiles').insert({
+        id: data.user.id,
+        username: username,
+        avatar_url: 'https://picsum.photos/id/1025/150/150'
+      });
+
+      if (profileError) return alert('สร้างโปรไฟล์ไม่สำเร็จ: ' + profileError.message);
+
+      alert('สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ');
+      document.getElementById('register-form').reset();
+      document.getElementById('register-section').style.display = 'none';
+      document.getElementById('login-section').style.display = 'block';
+    });
+
+    // 4. ระบบออกจากระบบ (Logout)
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      await supabaseClient.auth.signOut();
+      if (chatSubscription) {
+        supabaseClient.removeChannel(chatSubscription);
+        chatSubscription = null;
+      }
+      currentUser = null;
+      currentProfile = null;
+      document.getElementById('login-form').reset();
+      showPage(authPage);
+    });
+
+    document.getElementById('btn-go-profile').addEventListener('click', () => {
+      showPage(profilePage);
+    });
+
+    document.getElementById('btn-discard-profile').addEventListener('click', () => {
+      document.getElementById('input-nickname').value = currentProfile.username;
+      document.getElementById('profile-preview-img').src = currentProfile.avatar_url;
+      document.getElementById('input-avatar').value = '';
+      showPage(mainFeedPage);
+    });
+
+    // พรีวิวรูปโปรไฟล์ก่อนบันทึก
+    const previewImg = document.getElementById('profile-preview-img');
+    document.getElementById('input-avatar').addEventListener('change', function() {
+      if (this.files && this.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          previewImg.src = e.target.result;
+        };
+        reader.readAsDataURL(this.files[0]);
+      }
+    });
+
+    // 5. โหลดและบันทึกข้อมูลโปรไฟล์
+    async function loadUserProfile() {
+      const { data } = await supabaseClient.from('profiles').select('*').eq('id', currentUser.id).single();
+      if (!data) return;
+      currentProfile = data;
+      document.getElementById('sidebar-username').innerText = data.username;
+      document.getElementById('profile-display-name').innerText = data.username;
+      document.getElementById('input-nickname').value = data.username;
+      document.getElementById('sidebar-avatar').src = data.avatar_url;
+      document.getElementById('profile-preview-img').src = data.avatar_url;
+    }
+
+    document.getElementById('btn-save-profile').addEventListener('click', async () => {
+      const newName = document.getElementById('input-nickname').value.trim();
+      const fileInput = document.getElementById('input-avatar');
+      let avatarUrl = currentProfile.avatar_url;
+
+      if (!newName) return alert('กรุณากรอกชื่อผู้ใช้');
+
+      // อัปโหลดรูปถ้ามีการเลือกไฟล์ใหม่
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        const fileName = `${currentUser.id}-${Date.now()}.${file.name.split('.').pop()}`;
+        const { error: uploadError } = await supabaseClient.storage.from('avatars').upload(fileName, file);
+        if (uploadError) {
+          return alert('อัปโหลดรูปไม่สำเร็จ: ' + uploadError.message);
+        }
+        const { data: urlData } = supabaseClient.storage.from('avatars').getPublicUrl(fileName);
+        avatarUrl = urlData.publicUrl;
+      }
+
+      const { error: updateError } = await supabaseClient
+        .from('profiles')
+        .update({ username: newName, avatar_url: avatarUrl, updated_at: new Date() })
+        .eq('id', currentUser.id);
+
+      if (updateError) return alert('บันทึกไม่สำเร็จ (ชื่อนี้อาจมีคนใช้แล้ว): ' + updateError.message);
+
+      fileInput.value = '';
+      await loadUserProfile();
+      await loadPosts();
+      await loadChatHistory();
+      alert('บันทึกข้อมูลเรียบร้อย!');
+      showPage(mainFeedPage);
+    });
+
+    // นับจำนวนตัวอักษรขณะพิมพ์โพสต์
+    const postInput = document.getElementById('post-input');
+    const charCount = document.getElementById('char-count');
+    postInput.addEventListener('input', () => {
+      charCount.innerText = `${postInput.value.length}/200`;
+    });
+
+    // 6. โหลดโพสต์, สร้างโพสต์ และกดรีแอคชัน
+    async function loadPosts() {
+      const { data: posts, error } = await supabaseClient
+        .from('posts')
+        .select('*, profiles(username, avatar_url), post_reactions(user_id, reaction_type)')
+        .order('created_at', { ascending: true });
+
+      if (error) return console.error(error);
+
+      const postsContainer = document.getElementById('posts-container');
+      postsContainer.innerHTML = '';
+
+      posts.forEach(post => {
+        const likes = post.post_reactions.filter(r => r.reaction_type === 'like');
+        const hearts = post.post_reactions.filter(r => r.reaction_type === 'heart');
+        const isLiked = likes.some(r => r.user_id === currentUser.id) ? 'active' : '';
+        const isHearted = hearts.some(r => r.user_id === currentUser.id) ? 'active' : '';
+        const timeStr = new Date(post.created_at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+
+        postsContainer.insertAdjacentHTML('beforeend', `
+          <div class="post-item" data-id="${post.id}">
+            <div class="post-avatar"><img src="${post.profiles.avatar_url}" alt="Avatar"></div>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-username">${post.profiles.username}</span>
+                <span class="post-time">${timeStr}</span>
+              </div>
+              <div class="post-bubble">${post.content}</div>
+              <div class="post-reactions">
+                <button class="react-btn react-like ${isLiked}" onclick="toggleReaction(${post.id}, 'like')">👍 <span class="like-count">${likes.length}</span></button>
+                <button class="react-btn react-heart ${isHearted}" onclick="toggleReaction(${post.id}, 'heart')">❤️ <span class="heart-count">${hearts.length}</span></button>
+              </div>
+            </div>
+          </div>
+        `);
+      });
+      postsContainer.scrollTop = postsContainer.scrollHeight;
+    }
+
+    // ปุ่ม Refresh Feed (อยู่นอกลูปแล้ว)
+    document.getElementById('btn-refresh-feed').addEventListener('click', async function() {
+      const btn = this;
+      btn.disabled = true;
+      btn.innerText = '⏳ Loading...';
+      
+      await loadPosts();
+      
+      btn.innerText = '🔄 Refresh';
+      btn.disabled = false;
+    });
+
+    document.getElementById('btn-submit-post').addEventListener('click', async () => {
+      const text = postInput.value.trim();
+      if (!text) return;
+
+      const { error } = await supabaseClient.from('posts').insert({ user_id: currentUser.id, content: text });
+      if (error) return alert('โพสต์ไม่สำเร็จ: ' + error.message);
+
+      postInput.value = '';
+      charCount.innerText = '0/200';
+      await loadPosts();
+    });
+
+    async function toggleReaction(postId, type) {
+      const { data: existing } = await supabaseClient
+        .from('post_reactions')
+        .select('*')
+        .match({ post_id: postId, user_id: currentUser.id, reaction_type: type });
+
+      if (existing && existing.length > 0) {
+        await supabaseClient.from('post_reactions').delete().eq('id', existing[0].id);
+      } else {
+        await supabaseClient.from('post_reactions').insert({ post_id: postId, user_id: currentUser.id, reaction_type: type });
+      }
+      await loadPosts();
+    }
+
+    // 7. ระบบแชทแบบเรียลไทม์ (Real-Time Chat)
+    async function loadChatHistory() {
+      const { data: messages, error } = await supabaseClient
+        .from('messages')
+        .select('*, profiles(username, avatar_url)')
+        .order('created_at', { ascending: true });
+
+      if (error) return console.error(error);
+
+      const chatContainer = document.getElementById('chat-messages');
+      chatContainer.innerHTML = '';
+      messages.forEach(msg => renderChatMessage(msg));
+    }
+
+    function renderChatMessage(msg) {
+      const chatContainer = document.getElementById('chat-messages');
+      const isMe = msg.user_id === currentUser.id;
+      const timeStr = new Date(msg.created_at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+
+      const html = isMe ? `
+        <div class="chat-item right">
+          <div class="chat-content">
+            <div class="chat-meta"><span class="chat-username">${msg.profiles.username}</span><span class="chat-time">${timeStr}</span></div>
+            <div class="chat-text">${msg.content}</div>
+          </div>
+          <div class="chat-icon-wrapper"><img src="${msg.profiles.avatar_url}" alt="Avatar"></div>
+        </div>
+      ` : `
+        <div class="chat-item left">
+          <div class="chat-icon-wrapper"><img src="${msg.profiles.avatar_url}" alt="Avatar"></div>
+          <div class="chat-content">
+            <div class="chat-meta"><span class="chat-username">${msg.profiles.username}</span><span class="chat-time">${timeStr}</span></div>
+            <div class="chat-text">${msg.content}</div>
+          </div>
+        </div>
+      `;
+      chatContainer.insertAdjacentHTML('beforeend', html);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    async function sendChatMessage() {
+      const chatInput = document.getElementById('chat-input');
+      const msg = chatInput.value.trim();
+      if (!msg) return;
+
+      const { error } = await supabaseClient.from('messages').insert({ user_id: currentUser.id, content: msg });
+      if (error) return alert('ส่งข้อความไม่สำเร็จ: ' + error.message);
+      chatInput.value = '';
+    }
+
+    document.getElementById('btn-send-chat').addEventListener('click', sendChatMessage);
+    document.getElementById('chat-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendChatMessage();
+    });
+
+    function subscribeRealtime() {
+      if (chatSubscription) supabaseClient.removeChannel(chatSubscription);
+
+      chatSubscription = supabaseClient
+        .channel('public:messages')
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async (payload) => {
+          const { data: profile } = await supabaseClient
+            .from('profiles')
+            .select('username, avatar_url')
+            .eq('id', payload.new.user_id)
+            .single();
+          if (profile) {
+            renderChatMessage({ ...payload.new, profiles: profile });
+          }
+        })
+        .subscribe();
+    }
+  </script>
+</body>
+</html>
