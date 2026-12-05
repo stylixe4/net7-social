@@ -1,13 +1,46 @@
-/* ==================== GLOBAL & WINDOWS 7 STYLING ==================== */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+/* ==================== GLOBAL & THEME VARIABLES ==================== */
+:root {
+  --bg-body: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  --bg-win: rgba(200, 225, 250, 0.45);
+  --border-win: rgba(255, 255, 255, 0.8);
+  --bg-title: linear-gradient(to bottom, rgba(255,255,255,0.7) 0%, rgba(220,235,250,0.3) 50%, rgba(170,200,230,0.5) 51%, rgba(190,215,240,0.4) 100%);
+  --color-title: #1e293b;
+  --shadow-title: 0 0 5px rgba(255, 255, 255, 0.8);
+  --bg-body-win: #f0f3f8;
+  --text-main: #000;
+  --bg-panel: #fff;
+  --border-panel: #a0a0a0;
+  --bg-input: #fff;
+  --border-input: #7a9e9f;
+  --bg-bubble: #fff;
+  --border-bubble: #000;
+  --text-sub: #64748b;
+  --text-user: #1e293b;
 }
 
+body.dark-theme {
+  --bg-body: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --bg-win: rgba(30, 41, 59, 0.75);
+  --border-win: rgba(255, 255, 255, 0.15);
+  --bg-title: linear-gradient(to bottom, #334155 0%, #1e293b 100%);
+  --color-title: #f8fafc;
+  --shadow-title: none;
+  --bg-body-win: #0f172a;
+  --text-main: #f1f5f9;
+  --bg-panel: #1e293b;
+  --border-panel: #334155;
+  --bg-input: #0f172a;
+  --border-input: #475569;
+  --bg-bubble: #334155;
+  --border-bubble: #475569;
+  --text-sub: #94a3b8;
+  --text-user: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+
 body {
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background: var(--bg-body);
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -15,102 +48,25 @@ body {
   padding: 20px;
   transition: all 0.3s ease;
 }
+body.fullscreen-mode { padding: 0; }
 
-body.fullscreen-mode {
-  padding: 0;
-}
-
-/* ==================== DARK THEME STYLES ==================== */
-body.dark-theme {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-}
-
-body.dark-theme .win7-window {
-  background: rgba(30, 41, 59, 0.75);
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-body.dark-theme .win7-titlebar {
-  background: linear-gradient(to bottom, #334155 0%, #1e293b 100%);
-}
-
-body.dark-theme .win7-title {
-  color: #f8fafc;
-  text-shadow: none;
-}
-
-body.dark-theme .win7-body {
-  background: #0f172a;
-  color: #f1f5f9;
-}
-
-body.dark-theme .win7-panel {
-  background: #1e293b;
-  border-color: #334155;
-  color: #f8fafc;
-}
-
-body.dark-theme input[type="text"], 
-body.dark-theme input[type="password"], 
-body.dark-theme textarea {
-  background: #0f172a;
-  color: #fff;
-  border-color: #475569;
-}
-
-body.dark-theme .post-bubble,
-body.dark-theme .chat-text,
-body.dark-theme .react-btn {
-  background: #334155;
-  color: #fff;
-  border-color: #475569;
-}
-
-body.dark-theme .auth-box h2 {
-  color: #f8fafc;
-}
-
-/* Windows 7 Glass Window Outer Frame */
+/* ==================== WINDOW & CONTROLS ==================== */
 .win7-window {
-  /* ปรับสีฟ้ากระจกให้ดูมีความอมเทาและนวลแบบ Windows 7 Aero */
-  background: rgba(200, 225, 250, 0.45);
+  background: var(--bg-win);
   backdrop-filter: blur(12px);
-  /* ขอบกระจกด้านบนจะสะท้อนแสงขาวชัดเจน */
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border-win);
   border-radius: 8px 8px 5px 5px;
-  /* เพิ่ม Shadow หลายชั้นเพื่อให้ดูมีมิติสมจริง */
-  box-shadow: 
-    0 10px 25px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    inset 0 0 10px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.9), inset 0 0 10px rgba(255,255,255,0.6);
   overflow: hidden;
   width: 100%;
   transition: max-width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
 }
-
-.win7-window.maximized {
-  max-width: 100vw ;
-  height: 100vh ;
-  border-radius: 0 ;
-}
-
-.win7-window.maximized .feed-grid {
-  height: calc(100vh - 35px) ;
-}
-
-.win7-window.minimized .win7-body {
-  display: none ;
-}
+.win7-window.maximized { max-width: 100vw; height: 100vh; border-radius: 0; }
+.win7-window.maximized .feed-grid { height: calc(100vh - 35px); }
+.win7-window.minimized .win7-body { display: none; }
 
 .win7-titlebar {
-  /* เพิ่มเอฟเฟกต์สะท้อนแสงตรงกลางแถบ Titlebar */
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.7) 0%,
-    rgba(220, 235, 250, 0.3) 50%,
-    rgba(170, 200, 230, 0.5) 51%,
-    rgba(190, 215, 240, 0.4) 100%
-  );
+  background: var(--bg-title);
   padding: 6px 12px;
   display: flex;
   justify-content: space-between;
@@ -118,344 +74,140 @@ body.dark-theme .auth-box h2 {
   border-bottom: 1px solid rgba(255, 255, 255, 0.5);
   user-select: none;
 }
+.win7-title { font-weight: bold; font-size: 13px; color: var(--color-title); text-shadow: var(--shadow-title); }
+.win7-controls { display: flex; gap: 3px; }
 
-.win7-title {
-  font-weight: bold;
-  font-size: 13px;
-  color: #1e293b;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
-}
-
-.win7-controls {
-  display: flex;
-  gap: 3px;
-}
-
-.win-btn {
-  width: 28px;
-  height: 19px;
-  background: linear-gradient(to bottom, #f2f2f2 0%, #ebebeb 49%, #dddddd 50%, #cfcfcf 100%);
+.win-btn, .win7-btn {
   border: 1px solid #707070;
   border-radius: 3px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
-  font-size: 10px;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: linear-gradient(to bottom, #fcfcfc 0%, #f1f1f1 49%, #e1e1e1 50%, #e6e6e6 100%);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,0.15);
 }
+.win-btn { width: 28px; height: 19px; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+.win7-btn { padding: 4px 14px; font-size: 12px; }
+.win7-btn-small { padding: 3px 8px; font-size: 11px; }
 
-/* Hover สไตล์ Windows 7 Aqua/Glass */
-.win-btn:hover {
+.win-btn:hover, .win7-btn:hover {
   background: linear-gradient(to bottom, #eaf6fd 0%, #d9f0fc 49%, #bee6fd 50%, #a7d9f5 100%);
   border-color: #3c7fb1;
   box-shadow: 0 0 5px rgba(60, 127, 177, 0.6), inset 0 1px 0 rgba(255,255,255,0.9);
 }
-
-/* ปุ่ม Close Hover สีแดงแบบ Win 7 Aero */
-.win-btn.close-btn:hover {
-  background: linear-gradient(to bottom, #fca8a8 0%, #f46b6b 49%, #e72222 50%, #bc0707 100%);
-  border-color: #7b0000;
-  color: white;
-  box-shadow: 0 0 5px rgba(231, 34, 34, 0.6), inset 0 1px 0 rgba(255,255,255,0.6);
-}
-
-.win7-body {
-  background: #f0f3f8;
-  padding: 15px;
-}
-
-.win7-btn {
-  padding: 4px 14px;
-  font-size: 12px;
-  border-radius: 3px;
-  border: 1px solid #707070;
-  /* จุดสำคัญ: ตัดแบ่งสีที่ 50% / 51% เพื่อสร้างเส้นตัดแสงเงาแบบ Windows Aero */
-  background: linear-gradient(to bottom, #fcfcfc 0%, #f1f1f1 49%, #e1e1e1 50%, #e6e6e6 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 1px 2px rgba(0,0,0,0.15);
-  cursor: pointer;
-}
-
-.win7-btn:hover {
-  background: linear-gradient(to bottom, #eaf6fd 0%, #d9f0fc 49%, #bee6fd 50%, #a7d9f5 100%);
-  border-color: #3c7fb1;
-  box-shadow: 0 0 3px rgba(60, 127, 177, 0.5), inset 0 1px 0 rgba(255,255,255,0.9);
-}
-
 .win7-btn:active {
   background: linear-gradient(to bottom, #d5eaf6 0%, #c4e4f7 49%, #a8d7f3 50%, #b2dcf5 100%);
   border-color: #2c628b;
   box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
 }
-
-.win7-btn-blue {
-  background: linear-gradient(to bottom, #dceeff 0%, #b5d9ff 50%, #85bcff 51%, #62a8ff 100%);
-  border-color: #2c6fb7;
-  color: #000;
+.win-btn.close-btn:hover {
+  background: linear-gradient(to bottom, #fca8a8 0%, #f46b6b 49%, #e72222 50%, #bc0707 100%);
+  border-color: #7b0000;
+  color: #fff;
+  box-shadow: 0 0 5px rgba(231, 34, 34, 0.6), inset 0 1px 0 rgba(255,255,255,0.6);
 }
+.win7-btn-blue { background: linear-gradient(to bottom, #dceeff 0%, #b5d9ff 50%, #85bcff 51%, #62a8ff 100%); border-color: #2c6fb7; color: #000; }
+.win7-btn-green { background: linear-gradient(to bottom, #e2ffd9 0%, #bbf5a9 50%, #8de374 51%, #68c74c 100%); border-color: #3e8e2b; }
+.win7-btn-red { background: linear-gradient(to bottom, #ffdada 0%, #f5a9a9 50%, #e37474 51%, #c74c4c 100%); border-color: #8e2b2b; color: #fff; }
 
-.win7-btn-green {
-  background: linear-gradient(to bottom, #e2ffd9 0%, #bbf5a9 50%, #8de374 51%, #68c74c 100%);
-  border-color: #3e8e2b;
-}
-
-.win7-btn-red {
-  background: linear-gradient(to bottom, #ffdada 0%, #f5a9a9 50%, #e37474 51%, #c74c4c 100%);
-  border-color: #8e2b2b;
-  color: white;
-}
-
-.win7-btn-small {
-  padding: 3px 8px;
-  font-size: 11px;
-}
-
-.win7-panel {
-  background: #ffffff;
-  border: 1px solid #a0a0a0;
-  border-radius: 4px;
-  padding: 10px;
-  box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
-}
+.win7-body { background: var(--bg-body-win); color: var(--text-main); padding: 15px; }
+.win7-panel { background: var(--bg-panel); border: 1px solid var(--border-panel); color: var(--text-main); border-radius: 4px; padding: 10px; box-shadow: inset 0 0 5px rgba(0,0,0,0.05); }
 
 input[type="text"], input[type="password"], textarea {
   width: 100%;
   padding: 6px 8px;
-  border: 1px solid #7a9e9f;
+  border: 1px solid var(--border-input);
+  background: var(--bg-input);
+  color: var(--text-main);
   border-radius: 2px;
   outline: none;
-  background: #fff;
+}
+input:focus, textarea:focus { border-color: #3d97ff; box-shadow: 0 0 3px rgba(61, 151, 255, 0.8); }
+
+/* ==================== SHARED AVATARS ==================== */
+.avatar-wrapper, .post-avatar, .chat-icon-wrapper, .profile-preview-box {
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background: #ccc;
+  flex-shrink: 0;
+}
+.avatar-wrapper img, .post-avatar img, .chat-icon-wrapper img, .profile-preview-box img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
 }
 
-input:focus, textarea:focus {
-  border-color: #3d97ff;
-  box-shadow: 0 0 3px rgba(61, 151, 255, 0.8);
-}
-
-/* AUTH PAGE */
+/* ==================== AUTH & PROFILE PAGES ==================== */
 .auth-container { max-width: 400px; }
 .auth-body { display: flex; justify-content: center; }
 .auth-box { width: 100%; }
-.auth-box h2 { font-size: 18px; margin-bottom: 15px; text-align: center; color: #333; }
+.auth-box h2 { font-size: 18px; margin-bottom: 15px; text-align: center; }
 .form-group { margin-bottom: 12px; }
 .form-group label { display: block; font-size: 12px; margin-bottom: 4px; font-weight: bold; }
 .auth-actions { display: flex; justify-content: space-between; margin-top: 15px; }
 
-/* FEED PAGE */
+.profile-container { max-width: 450px; }
+.profile-body { text-align: center; }
+.profile-body h2 { font-size: 16px; margin-bottom: 15px; }
+.interactive-crop-area { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 15px; }
+.profile-preview-box { width: 140px; height: 140px; border: 3px solid #3b82f6; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.profile-form { text-align: left; }
+.profile-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+/* ==================== FEED & CHAT ==================== */
 .feed-container { max-width: 1200px; }
 .feed-grid { display: grid; grid-template-columns: 240px 1fr 280px; gap: 15px; height: 600px; }
 .sidebar-left { display: flex; flex-direction: column; gap: 15px; }
 .profile-card { text-align: center; }
-
-.avatar-wrapper {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  border: 2px solid #a0a0a0;
-  overflow: hidden;
-  margin: 0 auto 8px auto;
-  position: relative;
-  background: #ccc;
-}
-.avatar-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
+.avatar-wrapper { width: 70px; height: 70px; border: 2px solid #a0a0a0; margin: 0 auto 8px; }
 
 .post-creator-box h4 { font-size: 13px; margin-bottom: 6px; }
 .post-creator-box textarea { height: 90px; resize: none; font-size: 12px; }
 .post-creator-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; }
-#char-count { font-size: 11px; color: #666; }
+#char-count { font-size: 11px; color: var(--text-sub); }
 
-body.dark-theme #char-count { color: #94a3b8; }
+.feed-content, .sidebar-right { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.feed-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ccc; padding-bottom: 5px; margin-bottom: 15px; }
+.feed-header h3 { font-size: 14px; }
 
-.feed-content { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
-.feed-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 2px solid #ccc;
-  padding-bottom: 5px;
-  margin-bottom: 15px;
-}
-
-.feed-header h3 {
-  font-size: 14px;
-}
-.posts-list { display: flex; flex-direction: column; gap: 15px; flex-grow: 1; overflow-y: auto; padding-right: 8px; }
+.posts-list, .chat-messages { flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; }
+.posts-list { gap: 15px; padding-right: 8px; }
+.chat-messages { gap: 10px; padding-right: 5px; }
 .posts-list::-webkit-scrollbar, .chat-messages::-webkit-scrollbar { width: 6px; }
 .posts-list::-webkit-scrollbar-thumb, .chat-messages::-webkit-scrollbar-thumb { background: #a0a0a0; border-radius: 3px; }
 .posts-list::-webkit-scrollbar-track, .chat-messages::-webkit-scrollbar-track { background: #e0e0e0; }
 
 .post-item { display: flex; gap: 10px; align-items: flex-start; }
-.post-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #3a6073;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: bold;
-  border: 2px solid #000;
-  flex-shrink: 0;
-  overflow: hidden;
-  position: relative;
-}
-.post-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.post-avatar { width: 36px; height: 36px; background: #3a6073; color: #fff; display: flex; justify-content: center; align-items: center; font-weight: bold; border: 2px solid #000; }
 .post-body { flex-grow: 1; }
-.post-bubble { border: 2px solid #000; border-radius: 15px; padding: 10px 15px; background: #fff; font-size: 13px; display: inline-block; max-width: 100%; word-break: break-word; }
-.post-reactions { margin-top: 5px; display: flex; gap: 10px; }
-.react-btn { background: #ffffff; border: 1.5px solid #000; border-radius: 12px; padding: 2px 8px; font-size: 11px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
-.react-btn:hover { background: #f0f0f0; }
+.post-meta, .chat-meta { display: flex; align-items: center; }
+.post-meta { gap: 8px; margin-bottom: 3px; }
+.chat-meta { gap: 6px; margin-bottom: 2px; padding: 0 4px; }
+.post-username { font-size: 12px; font-weight: bold; color: var(--text-user); }
+.chat-username { font-size: 10px; font-weight: bold; color: var(--text-sub); }
+.post-time { font-size: 10px; color: var(--text-sub); }
+.chat-time { font-size: 9px; color: #888; }
 
-.sidebar-right { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+.post-bubble, .chat-text, .react-btn { background: var(--bg-bubble); color: var(--text-main); border-color: var(--border-bubble); word-break: break-word; }
+.post-bubble { border: 2px solid var(--border-bubble); border-radius: 15px; padding: 10px 15px; font-size: 13px; display: inline-block; max-width: 100%; }
+.post-reactions { margin-top: 5px; display: flex; gap: 10px; }
+.react-btn { border: 1.5px solid var(--border-bubble); border-radius: 12px; padding: 2px 8px; font-size: 11px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.react-btn:hover { background: #f0f0f0; }
+.react-btn.active { background: #cce5ff; border-color: #0056b3; font-weight: bold; }
+body.dark-theme .react-btn.active { background: #1e3a8a; border-color: #60a5fa; }
+
 .chat-header h3 { font-size: 13px; text-align: center; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px; }
-.chat-messages { flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 5px; }
 .chat-item { display: flex; align-items: flex-end; gap: 8px; }
 .chat-item.left { justify-content: flex-start; }
 .chat-item.right { justify-content: flex-end; }
-.chat-icon-wrapper { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #000; overflow: hidden; flex-shrink: 0; background: #ccc; }
-.chat-icon-wrapper img { width: 100%; height: 100%; object-fit: cover; }
-.chat-text { border: 1.5px solid #000; border-radius: 12px; padding: 6px 10px; font-size: 11px; background: #fff; max-width: 170px; word-break: break-word; }
+.chat-item.right .chat-content { align-items: flex-end; }
+.chat-content { display: flex; flex-direction: column; }
+.chat-icon-wrapper { width: 28px; height: 28px; border: 1.5px solid #000; }
+.chat-text { border: 1.5px solid var(--border-bubble); border-radius: 12px; padding: 6px 10px; font-size: 11px; max-width: 170px; }
 .chat-footer { display: flex; gap: 5px; margin-top: 10px; }
 
-/* EDIT PROFILE PAGE CLEANUP */
-.profile-container { max-width: 450px; }
-.profile-body { text-align: center; }
-.profile-body h2 { font-size: 16px; margin-bottom: 15px; }
-
-.interactive-crop-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 15px;
-}
-
-.profile-preview-box {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  border: 3px solid #3b82f6;
-  margin: 0 auto;
-  overflow: hidden;
-  position: relative;
-  background: #ccc;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-.profile-preview-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.profile-form { text-align: left; }
-.profile-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
-
-/* REACT BUTTON ACTIVE STATE */
-.react-btn.active {
-  background: #cce5ff;
-  border-color: #0056b3;
-  font-weight: bold;
-}
-
-body.dark-theme .react-btn.active {
-  background: #1e3a8a;
-  border-color: #60a5fa;
-}
-
-/* POST USERNAME & TIME STYLING */
-.post-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 3px;
-}
-
-.post-username {
-  font-size: 12px;
-  font-weight: bold;
-  color: #1e293b;
-}
-
-.post-time {
-  font-size: 10px;
-  color: #64748b;
-}
-
-body.dark-theme .post-username {
-  color: #cbd5e1;
-}
-
-body.dark-theme .post-time {
-  color: #94a3b8;
-}
-
-/* CHAT USERNAME & TIME STYLING */
-.chat-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.chat-item.right .chat-content {
-  align-items: flex-end;
-}
-
-.chat-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 2px;
-  padding: 0 4px;
-}
-
-.chat-username {
-  font-size: 10px;
-  font-weight: bold;
-  color: #555;
-}
-
-.chat-time {
-  font-size: 9px;
-  color: #888;
-}
-
-body.dark-theme .chat-username {
-  color: #94a3b8;
-}
-
-body.dark-theme .chat-time {
-  color: #64748b;
-}
-
-/* RESPONSIVE DESIGN (MOBILE & TABLET) */
+/* ==================== RESPONSIVE ==================== */
 @media (max-width: 850px) {
-  body {
-    padding: 5px;
-  }
-
-  .feed-grid {
-    grid-template-columns: 1fr;
-    height: auto ;
-  }
-
-  .sidebar-left, 
-  .feed-content, 
-  .sidebar-right {
-    width: 100%;
-  }
-
-  .sidebar-right {
-    height: 350px;
-  }
-
-  .posts-list {
-    max-height: 400px;
-  }
+  body { padding: 5px; }
+  .feed-grid { grid-template-columns: 1fr; height: auto; }
+  .sidebar-left, .feed-content, .sidebar-right { width: 100%; }
+  .sidebar-right { height: 350px; }
+  .posts-list { max-height: 400px; }
 }
