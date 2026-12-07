@@ -1,9 +1,8 @@
-/* ==================== GLOBAL & THEME VARIABLES ==================== */
 :root {
-  --bg-body: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  --bg-body: linear-gradient(135deg, #1e3c72, #2a5298);
   --bg-win: rgba(200, 225, 250, 0.45);
   --border-win: rgba(255, 255, 255, 0.8);
-  --bg-title: linear-gradient(to bottom, rgba(255,255,255,0.7) 0%, rgba(220,235,250,0.3) 50%, rgba(170,200,230,0.5) 51%, rgba(190,215,240,0.4) 100%);
+  --bg-title: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(220,235,250,0.3) 50%, rgba(170,200,230,0.5) 51%, rgba(190,215,240,0.4));
   --color-title: #1e293b;
   --shadow-title: 0 0 5px rgba(255, 255, 255, 0.8);
   --bg-body-win: #f0f3f8;
@@ -19,10 +18,10 @@
 }
 
 body.dark-theme {
-  --bg-body: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --bg-body: linear-gradient(135deg, #0f172a, #1e293b);
   --bg-win: rgba(30, 41, 59, 0.75);
   --border-win: rgba(255, 255, 255, 0.15);
-  --bg-title: linear-gradient(to bottom, #334155 0%, #1e293b 100%);
+  --bg-title: linear-gradient(to bottom, #334155, #1e293b);
   --color-title: #f8fafc;
   --shadow-title: none;
   --bg-body-win: #0f172a;
@@ -46,11 +45,11 @@ body {
   justify-content: center;
   align-items: center;
   padding: 20px;
-  transition: all 0.3s ease;
+  transition: 0.3s ease;
 }
 body.fullscreen-mode { padding: 0; }
 
-/* ==================== WINDOW & CONTROLS ==================== */
+/* WINDOW & CONTROLS */
 .win7-window {
   background: var(--bg-win);
   backdrop-filter: blur(12px);
@@ -59,7 +58,7 @@ body.fullscreen-mode { padding: 0; }
   box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.9), inset 0 0 10px rgba(255,255,255,0.6);
   overflow: hidden;
   width: 100%;
-  transition: max-width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
+  transition: 0.3s ease;
 }
 .win7-window.maximized { max-width: 100vw; height: 100vh; border-radius: 0; }
 .win7-window.maximized .feed-grid { height: calc(100vh - 35px); }
@@ -81,7 +80,7 @@ body.fullscreen-mode { padding: 0; }
   border: 1px solid #707070;
   border-radius: 3px;
   cursor: pointer;
-  background: linear-gradient(to bottom, #fcfcfc 0%, #f1f1f1 49%, #e1e1e1 50%, #e6e6e6 100%);
+  background: linear-gradient(to bottom, #fcfcfc, #f1f1f1 49%, #e1e1e1 50%, #e6e6e6);
   box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,0.15);
 }
 .win-btn { width: 28px; height: 19px; font-size: 10px; display: flex; align-items: center; justify-content: center; }
@@ -89,24 +88,24 @@ body.fullscreen-mode { padding: 0; }
 .win7-btn-small { padding: 3px 8px; font-size: 11px; }
 
 .win-btn:hover, .win7-btn:hover {
-  background: linear-gradient(to bottom, #eaf6fd 0%, #d9f0fc 49%, #bee6fd 50%, #a7d9f5 100%);
+  background: linear-gradient(to bottom, #eaf6fd, #d9f0fc 49%, #bee6fd 50%, #a7d9f5);
   border-color: #3c7fb1;
   box-shadow: 0 0 5px rgba(60, 127, 177, 0.6), inset 0 1px 0 rgba(255,255,255,0.9);
 }
 .win7-btn:active {
-  background: linear-gradient(to bottom, #d5eaf6 0%, #c4e4f7 49%, #a8d7f3 50%, #b2dcf5 100%);
+  background: linear-gradient(to bottom, #d5eaf6, #c4e4f7 49%, #a8d7f3 50%, #b2dcf5);
   border-color: #2c628b;
   box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
 }
 .win-btn.close-btn:hover {
-  background: linear-gradient(to bottom, #fca8a8 0%, #f46b6b 49%, #e72222 50%, #bc0707 100%);
+  background: linear-gradient(to bottom, #fca8a8, #f46b6b 49%, #e72222 50%, #bc0707);
   border-color: #7b0000;
   color: #fff;
   box-shadow: 0 0 5px rgba(231, 34, 34, 0.6), inset 0 1px 0 rgba(255,255,255,0.6);
 }
-.win7-btn-blue { background: linear-gradient(to bottom, #dceeff 0%, #b5d9ff 50%, #85bcff 51%, #62a8ff 100%); border-color: #2c6fb7; color: #000; }
-.win7-btn-green { background: linear-gradient(to bottom, #e2ffd9 0%, #bbf5a9 50%, #8de374 51%, #68c74c 100%); border-color: #3e8e2b; }
-.win7-btn-red { background: linear-gradient(to bottom, #ffdada 0%, #f5a9a9 50%, #e37474 51%, #c74c4c 100%); border-color: #8e2b2b; color: #fff; }
+.win7-btn-blue { background: linear-gradient(to bottom, #dceeff, #b5d9ff 50%, #85bcff 51%, #62a8ff); border-color: #2c6fb7; color: #000; }
+.win7-btn-green { background: linear-gradient(to bottom, #e2ffd9, #bbf5a9 50%, #8de374 51%, #68c74c); border-color: #3e8e2b; }
+.win7-btn-red { background: linear-gradient(to bottom, #ffdada, #f5a9a9 50%, #e37474 51%, #c74c4c); border-color: #8e2b2b; color: #fff; }
 
 .win7-body { background: var(--bg-body-win); color: var(--text-main); padding: 15px; }
 .win7-panel { background: var(--bg-panel); border: 1px solid var(--border-panel); color: var(--text-main); border-radius: 4px; padding: 10px; box-shadow: inset 0 0 5px rgba(0,0,0,0.05); }
@@ -122,22 +121,12 @@ input[type="text"], input[type="password"], textarea {
 }
 input:focus, textarea:focus { border-color: #3d97ff; box-shadow: 0 0 3px rgba(61, 151, 255, 0.8); }
 
-/* ==================== SHARED AVATARS ==================== */
-.avatar-wrapper, .post-avatar, .chat-icon-wrapper, .profile-preview-box {
-  border-radius: 50%;
-  overflow: hidden;
-  position: relative;
-  background: #ccc;
-  flex-shrink: 0;
-}
-.avatar-wrapper img, .post-avatar img, .chat-icon-wrapper img, .profile-preview-box img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center;
-}
+/* AVATARS */
+.avatar-wrapper, .post-avatar, .chat-icon-wrapper, .profile-preview-box { border-radius: 50%; overflow: hidden; background: #ccc; flex-shrink: 0; }
+.avatar-wrapper img, .post-avatar img, .chat-icon-wrapper img, .profile-preview-box img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ==================== AUTH & PROFILE PAGES ==================== */
+/* AUTH & PROFILE */
 .auth-container { max-width: 400px; }
-.auth-body { display: flex; justify-content: center; }
-.auth-box { width: 100%; }
 .auth-box h2 { font-size: 18px; margin-bottom: 15px; text-align: center; }
 .form-group { margin-bottom: 12px; }
 .form-group label { display: block; font-size: 12px; margin-bottom: 4px; font-weight: bold; }
@@ -146,12 +135,11 @@ input:focus, textarea:focus { border-color: #3d97ff; box-shadow: 0 0 3px rgba(61
 .profile-container { max-width: 450px; }
 .profile-body { text-align: center; }
 .profile-body h2 { font-size: 16px; margin-bottom: 15px; }
-.interactive-crop-area { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 15px; }
-.profile-preview-box { width: 140px; height: 140px; border: 3px solid #3b82f6; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.profile-preview-box { width: 140px; height: 140px; border: 3px solid #3b82f6; margin: 0 auto 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
 .profile-form { text-align: left; }
 .profile-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 
-/* ==================== FEED & CHAT ==================== */
+/* FEED & CHAT */
 .feed-container { max-width: 1200px; }
 .feed-grid { display: grid; grid-template-columns: 240px 1fr 280px; gap: 15px; height: 600px; }
 .sidebar-left { display: flex; flex-direction: column; gap: 15px; }
@@ -175,7 +163,7 @@ input:focus, textarea:focus { border-color: #3d97ff; box-shadow: 0 0 3px rgba(61
 .posts-list::-webkit-scrollbar-track, .chat-messages::-webkit-scrollbar-track { background: #e0e0e0; }
 
 .post-item { display: flex; gap: 10px; align-items: flex-start; }
-.post-avatar { width: 36px; height: 36px; background: #3a6073; color: #fff; display: flex; justify-content: center; align-items: center; font-weight: bold; border: 2px solid #000; }
+.post-avatar { width: 36px; height: 36px; border: 2px solid #000; }
 .post-body { flex-grow: 1; }
 .post-meta, .chat-meta { display: flex; align-items: center; }
 .post-meta { gap: 8px; margin-bottom: 3px; }
@@ -203,7 +191,6 @@ body.dark-theme .react-btn.active { background: #1e3a8a; border-color: #60a5fa; 
 .chat-text { border: 1.5px solid var(--border-bubble); border-radius: 12px; padding: 6px 10px; font-size: 11px; max-width: 170px; }
 .chat-footer { display: flex; gap: 5px; margin-top: 10px; }
 
-/* ==================== RESPONSIVE ==================== */
 @media (max-width: 850px) {
   body { padding: 5px; }
   .feed-grid { grid-template-columns: 1fr; height: auto; }
